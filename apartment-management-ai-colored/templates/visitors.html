@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Visitor Passes</h2>
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search visitors...">
+    <button class="btn">Search</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>Guest</th><th>Phone</th><th>When</th><th>Host</th><th>Flat</th><th>Code</th><th></th></tr></thead>
+    <tbody>
+      {% for v in rows %}
+      <tr>
+        <td>#{{ v['id'] }}</td>
+        <td>{{ v['guest_name'] }}</td>
+        <td>{{ v['phone'] or '-' }}</td>
+        <td>{{ v['visit_time'] or '-' }}</td>
+        <td>{{ v['host_name'] or '-' }}</td>
+        <td>{{ v['flat_no'] or '-' }}</td>
+        <td><code>{{ v['code'] }}</code></td>
+        <td><a class="link" href="{{ url_for('visitor_detail', visitor_id=v['id']) }}">View</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">No visitor passes yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h3>Create Visitor Pass</h3>
+  <form method="post" action="{{ url_for('visitors_new') }}">
+    <div class="form-grid">
+      <input name="guest_name" placeholder="Guest name (required)">
+      <input name="phone" placeholder="Phone (optional)">
+      <input name="visit_time" placeholder="Visit time (e.g., Today 5:30pm)">
+    </div>
+    <div class="form-grid">
+      <input name="host_name" placeholder="Host name (optional)">
+      <input name="flat_no" placeholder="Flat No. (optional)">
+    </div>
+    <button class="btn" type="submit">Generate Pass</button>
+  </form>
+</section>
+{% endblock %}

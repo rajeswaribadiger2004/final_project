@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #f0f4f8;
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+  }
+
+  .card h2 {
+    font-size: 1.6rem;
+    color: #00e5ff;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #00e5ff;
+    padding-bottom: 10px;
+  }
+
+  .quick {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn {
+    background-color: #00bcd4;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn:hover {
+    background-color: #0097a7;
+    transform: scale(1.05);
+  }
+
+  .list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .list li {
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    transition: background 0.3s ease;
+  }
+
+  .list li:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .badge {
+    background-color: #00e5ff;
+    color: #000;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    float: right;
+  }
+</style>
+
+<div class="grid2">
+  <section class="card gradient1">
+    <h2>⚡ Quick Actions</h2>
+    <div class="quick">
+      <a class="btn" href="{{ url_for('tickets_page') }}">New Ticket</a>
+      <a class="btn" href="{{ url_for('visitors_page') }}">Visitor Pass</a>
+      <a class="btn" href="{{ url_for('chat_page') }}">💬 Ask the Chatbot</a>
+      <a class="btn" href="{{ url_for('announcements_page') }}">📢 Announcements</a>
+    </div>
+  </section>
+
+  <section class="card gradient2">
+    <h2>📢 Latest Announcements</h2>
+    <ul class="list">
+      {% for a in anns %}
+        <li><strong>{{ a['title'] }}</strong> — {{ a['body'][:140] }}{% if a['body']|length>140 %}...{% endif %}</li>
+      {% else %}
+        <li>No announcements yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card gradient3">
+    <h2>🎫 Recent Tickets</h2>
+    <ul class="list">
+      {% for t in latest_tickets %}
+        <li>#{{ t['id'] }} • {{ t['issue'] }} <span class="badge">{{ t['status'] }}</span></li>
+      {% else %}
+        <li>No tickets yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

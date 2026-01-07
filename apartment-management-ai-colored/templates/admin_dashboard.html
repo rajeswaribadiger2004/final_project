@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        color:  #dee8f3ff;
+        margin-bottom: 30px;
+    }
+
+    .section {
+        background: linear-gradient(135deg, #ffffff, #e0f7fa);
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .section h3, .section h4 {
+        color: #00796b;
+        margin-bottom: 15px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background-color: #7ea0d7ff;
+        margin-bottom: 8px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        transition: background 0.3s;
+    }
+
+    li:hover {
+        background-color: #77a2d9ff;
+    }
+</style>
+
+<h2>🏢 Admin Dashboard</h2>
+
+<div class="section">
+    <h3>Summary</h3>
+    <ul>
+        <li>Announcements: {{ summary.announcements }}</li>
+        <li>Tickets: {{ summary.tickets }}</li>
+        <li>Visitors: {{ summary.visitors }}</li>
+        <li>Feedback Entries: {{ summary.feedback }}</li>
+        <li>Active Users: {{ summary.users }}</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h3>Recent Activities</h3>
+
+    <h4>📢 Announcements</h4>
+    <ul>{% for a in anns %}<li>{{ a.title }}</li>{% endfor %}</ul>
+
+    <h4>🎫 Tickets</h4>
+    <ul>{% for t in tickets %}<li>#{{ t.id }} — {{ t.issue }}</li>{% endfor %}</ul>
+
+    <h4>👥 Visitors</h4>
+    <ul>{% for v in visitors %}<li>{{ v.guest_name }}</li>{% endfor %}</ul>
+
+    <h4>💬 Feedback</h4>
+    <ul>{% for f in feedbacks %}<li>{{ f.user_name }}: {{ f.message }}</li>{% endfor %}</ul>
+</div>
+{% endblock %}

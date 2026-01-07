@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Feedback</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Created</th><th>User</th><th>Email</th><th>Rating</th><th>Sentiment</th><th>Score</th><th>Message</th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r['id'] }}</td>
+        <td>{{ r['created_at'] }}</td>
+        <td>{{ r['user_name'] or '-' }}</td>
+        <td>{{ r['email'] or '-' }}</td>
+        <td>{{ r['rating'] }}</td>
+        <td>{{ r['sentiment'] }}</td>
+        <td>{{ '%.3f'|format(r['sentiment_score']) }}</td>
+        <td style="max-width:520px">{{ r['message'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8">No feedback yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

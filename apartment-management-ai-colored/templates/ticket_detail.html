@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Ticket #{{ t['id'] }}</h2>
+  <div class="grid2">
+    <div>
+      <p><strong>Created:</strong> {{ t['created_at'] }}</p>
+      <p><strong>User:</strong> {{ t['user_name'] or '-' }} • <strong>Flat:</strong> {{ t['flat_no'] or '-' }}</p>
+      <p><strong>Issue:</strong> {{ t['issue'] }}</p>
+      <p><strong>Preferred Time:</strong> {{ t['preferred_time'] or '-' }}</p>
+      <p><strong>Status:</strong> <span class="badge">{{ t['status'] }}</span></p>
+      <form method="post" action="{{ url_for('ticket_status_update', ticket_id=t['id']) }}">
+        <label>Update Status:
+          <select name="status">
+            {% for s in ['Open','In Progress','Resolved','Closed'] %}
+            <option value="{{ s }}" {% if t['status']==s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="btn">Save</button>
+      </form>
+    </div>
+    <div>
+      {% if t['photo_path'] %}
+      <p><strong>Photo:</strong></p>
+      <img src="/{{ t['photo_path'] }}" class="preview" />
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

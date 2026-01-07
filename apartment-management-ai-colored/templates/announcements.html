@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Announcements & Events</h2>
+  <ul class="list">
+    {% for a in rows %}
+    <li>
+      <div><strong>{{ a['title'] }}</strong> <span class="muted">({{ a['created_at'] }})</span></div>
+      <div>{{ a['body'] }}</div>
+      {% if a['event_time'] %}<div class="badge">Event: {{ a['event_time'] }}</div>{% endif %}
+    </li>
+    {% else %}
+    <li>No announcements yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h3>Publish Announcement</h3>
+  <form method="post" action="{{ url_for('admin_ann_new') }}">
+    <input name="title" placeholder="Title">
+    <textarea name="body" rows="3" placeholder="Body"></textarea>
+    <input name="event_time" placeholder="Event time (optional)">
+    <button class="btn" type="submit">Publish</button>
+  </form>
+</section>
+{% endblock %}

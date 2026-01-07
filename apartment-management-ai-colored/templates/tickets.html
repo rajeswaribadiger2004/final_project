@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Maintenance Tickets</h2>
+  <form class="filters" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search tickets...">
+    <select name="status">
+      {% for s in ['All','Open','In Progress','Resolved','Closed'] %}
+      <option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn">Filter</button>
+  </form>
+  <table>
+    <thead><tr><th>ID</th><th>Created</th><th>User</th><th>Flat</th><th>Issue</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>#{{ r['id'] }}</td>
+        <td>{{ r['created_at'] }}</td>
+        <td>{{ r['user_name'] or '-' }}</td>
+        <td>{{ r['flat_no'] or '-' }}</td>
+        <td style="max-width:420px">{{ r['issue'] }}</td>
+        <td><span class="badge">{{ r['status'] }}</span></td>
+        <td><a class="link" href="{{ url_for('ticket_detail', ticket_id=r['id']) }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No tickets found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h3>Create New Ticket</h3>
+  <form method="post" action="{{ url_for('tickets_new') }}" enctype="multipart/form-data">
+    <div class="form-grid">
+      <input name="user_name" placeholder="Your name (optional)">
+      <input name="flat_no" placeholder="Flat No. (optional)">
+      <input name="preferred_time" placeholder="Preferred time (e.g., 5pm–6pm)">
+    </div>
+    <textarea name="issue" rows="3" placeholder="Describe the issue (required)"></textarea>
+    <label class="muted">Attach photo (optional): <input type="file" name="photo" accept="image/*"></label>
+    <button class="btn" type="submit">Submit Ticket</button>
+  </form>
+</section>
+{% endblock %}

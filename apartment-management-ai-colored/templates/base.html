@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SMART HORIZON</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="hdr">
+      <div class="wrap nav-wrap">
+        <div class="brand" style="padding:30px">🏢 SMART <br> HORIZON </div>
+      <nav style="background:#203a43; padding:20px;">
+  <a href="{{ url_for('home') }}" style="color:white; text-decoration:none; margin-right:10px;">Home</a>
+  <a href="{{ url_for('chat_page') }}" style="color:white; text-decoration:none; margin-right:10px;">Chat</a>
+  <a href="{{ url_for('tickets_page') }}" style="color:white; text-decoration:none; margin-right:10px;">Tickets</a>
+  <a href="{{ url_for('visitors_page') }}" style="color:white; text-decoration:none; margin-right:10px;">Visitors</a>
+  <a href="{{ url_for('announcements_page') }}" style="color:white; text-decoration:none; margin-right:10px;">Announcements</a>
+  <a href="{{ url_for('admin_feedback') }}" style="color:white; text-decoration:none; margin-right:10px;">Feedback</a>
+  <a href="{{ url_for('admin_analytics') }}" style="color:white; text-decoration:none; margin-right:10px;">Analytics</a>
+  <a href="/login" style="color:white; text-decoration:none; margin-right:10px;">Login</a>
+  <a href="/logout" style="color:white; text-decoration:none; margin-right:10px;">Logout</a>
+  <br>
+  <a href="/user/dashboard?user_name={{ session.get('username','Guest') }}" style="color:white; text-decoration:none; margin-right:10px;">User Dashboard</a>
+  <a href="/admin/dashboard" style="color:white; text-decoration:none; margin-right:10px;">Admin Dashboard</a>
+</nav>
+
+
+
+        
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="wrap flash">
+          {% for cat, msg in messages %}
+            <div class="flash-item {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% endwith %}
+    </header>
+    <main class="wrap">
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="ftr">
+      <div class="wrap">© 2025 SMART HORIZON• Flask + SQLite </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

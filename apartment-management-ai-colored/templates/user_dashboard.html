@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f4f8;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        color: #dee8f3ff;
+        margin-bottom: 30px;
+    }
+
+    .section {
+        background: linear-gradient(135deg, #ffffff, #e0f7fa);
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .section h3 {
+        color: #00796b;
+        margin-bottom: 15px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background-color: #7ea0d7ff;
+        margin-bottom: 8px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        transition: background 0.3s;
+    }
+
+    li:hover {
+        background-color: #77a2d9ff;
+    }
+</style>
+
+<h2>👋 Welcome, {{ user_name }}</h2>
+
+<div class="section">
+    <h3>📢 Recent Announcements</h3>
+    <ul>
+        {% for ann in anns %}
+            <li>{{ ann.title }} — {{ ann.date }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="section">
+    <h3>🎫 Your Tickets</h3>
+    <ul>
+        {% for ticket in tickets %}
+            <li>{{ ticket.subject }} — {{ ticket.status }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="section">
+    <h3>💬 Feedback</h3>
+    <ul>
+        {% for fb in feedbacks %}
+            <li>{{ fb.user_name }}: {{ fb.comment }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>AI Chatbot</h2>
+  <p class="muted">Ask about rent, maintenance, visitor passes, amenities, and more.</p>
+  <div id="chat-window" class="chat-window"></div>
+  <div class="chat-input">
+    <input id="name" placeholder="Your name (optional)">
+    <input id="flat" placeholder="Flat No. (optional)">
+    <input id="message" placeholder="Type a message...">
+    <button id="sendBtn" class="btn">Send</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Leave Feedback</h2>
+  <div class="form-grid">
+    <input id="fb-name" placeholder="Your name (optional)">
+    <input id="fb-email" placeholder="Email (optional)">
+    <input id="fb-rating" type="number" min="1" max="5" placeholder="Rating (1-5)">
+  </div>
+  <textarea id="fb-message" rows="3" placeholder="Share your feedback..."></textarea>
+  <button id="fbBtn" class="btn">Submit Feedback</button>
+  <div id="fb-status" class="status"></div>
+</section>
+{% endblock %}

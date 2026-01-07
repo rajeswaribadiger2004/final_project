@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Feedback Analytics</h2>
+  <div class="grid2">
+    <div>
+      <h3>Sentiment Distribution</h3>
+      <canvas id="sentChart" width="420" height="320"></canvas>
+    </div>
+    <div>
+      <h3>Ratings Breakdown</h3>
+      <canvas id="rateChart" width="420" height="320"></canvas>
+    </div>
+  </div>
+</section>
+<script>
+async function loadCharts() {
+  const res = await fetch('/api/analytics/feedback-summary');
+  const data = await res.json();
+  if (!data.ok) return;
+  const sent = data.by_sentiment;
+  const ratings = data.by_rating;
+  new Chart(document.getElementById('sentChart').getContext('2d'), {
+    type: 'pie',
+    data: { labels: Object.keys(sent), datasets: [{ data: Object.values(sent) }] },
+    options: { responsive: true }
+  });
+  new Chart(document.getElementById('rateChart').getContext('2d'), {
+    type: 'bar',
+    data: { labels: Object.keys(ratings), datasets: [{ label: 'Count', data: Object.values(ratings) }] },
+    options: { responsive: true, scales: { y: { beginAtZero: true } } }
+  });
+}
+loadCharts();
+</script>
+{% endblock %}

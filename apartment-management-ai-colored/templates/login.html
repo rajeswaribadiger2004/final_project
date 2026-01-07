@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-container" style="max-width:400px;margin:auto;padding:2rem;">
+  <h2>🔐 Login</h2>
+  <form method="POST" action="/login">
+    <label>Username</label><br>
+    <input type="text" name="username" class="form-control" required><br>
+
+    <label>Password</label><br>
+    <input type="password" name="password" class="form-control" required><br>
+
+    <button type="submit" class="btn btn-primary">Login</button>
+  </form>
+
+  <p style="margin-top:1rem;">
+    Try logging in as:
+    <br>👤 User — any username + password
+    <br>👨‍💼 Admin — <strong>admin / admin123</strong>
+  </p>
+</div>
+{% endblock %}
